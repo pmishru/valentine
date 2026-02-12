@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine ❤️</title>
+
+<style>
+body {
+    background-color: #ffc0cb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.yes {
+    background-color: hotpink;
+    color: white;
+}
+
+.no {
+    background-color: lightgray;
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🐱 💗</h2>
+    <h3>Will you be my Valentine?</h3>
+
+    <button class="yes" onclick="yesClicked()">Yes 💕</button>
+    <button class="no" id="noBtn">No 😜</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+
+function yesClicked() {
+    document.getElementById("result").innerHTML =
+    "Woow ❤️ You got Prince!";
+}
+
+let noBtn = document.getElementById("noBtn");
+
+/* Move button when mouse comes near */
+noBtn.addEventListener("mouseover", moveButton);
+
+/* Also move on touch (mobile friendly) */
+noBtn.addEventListener("touchstart", moveButton);
+
+/* If she somehow clicks it */
+noBtn.addEventListener("click", () => {
+    alert("Single hi marna hai kya? 😆");
+});
+
+function moveButton() {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+</script>
+
+</body>
+</html>
